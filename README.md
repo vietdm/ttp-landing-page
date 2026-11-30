@@ -62,14 +62,14 @@ Hiện trang đang ở **giai đoạn so sánh** với trang WordPress cũ: `ind
 
 ```bash
 # trên máy chủ
+# dist/ đã được commit sẵn → máy chủ không cần Node
 git clone git@github.com:vietdm/ttp-landing-page.git /var/www/ttp-landing-page
-cd /var/www/ttp-landing-page
-cp .env.example .env   # điền VITE_LEAD_ENDPOINT
-npm ci && npm run build
 
 sudo cp deploy/nginx/ttp.viet-stg.com.conf /etc/nginx/sites-available/
 sudo ln -s /etc/nginx/sites-available/ttp.viet-stg.com.conf /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-Cập nhật sau này: `git pull && npm ci && npm run build` (không cần reload nginx).
+Cập nhật sau này: trên máy dev `npm run build` rồi commit cả `dist/`; trên máy chủ chỉ cần `git pull` (không cần reload nginx).
+
+Lưu ý: `VITE_LEAD_ENDPOINT` được gắn vào lúc build, nên phải có trong `.env` **ở máy build** trước khi chạy `npm run build`.
